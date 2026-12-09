@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101b35"><meta name="description" content="FinLearn V4 — personal investment analytics">
-<link rel="manifest" href="manifest.webmanifest"><title>FinLearn V4 | Investment Analytics</title>
+<meta name="theme-color" content="#1e3a70"><meta name="description" content="CashFlow 360 — personal finance and investment analytics">
+<link rel="manifest" href="manifest.webmanifest"><title>CashFlow 360 | Personal Finance</title>
 <style>
 :root{--ink:#17233c;--muted:#68768d;--line:#e5eaf2;--bg:#f4f7fb;--blue:#315efb;--teal:#0c9585;--red:#c44d62;--card:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}header{background:#101b35;color:white;padding:18px max(18px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}header strong{font-size:21px}header small{color:#c5d0e5}.wrap{max-width:1180px;margin:auto;padding:20px}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.tabs button,.btn{border:0;border-radius:10px;padding:10px 14px;background:#e8edff;color:#2445bd;font-weight:650;cursor:pointer;white-space:nowrap}.tabs button.active,.btn.primary{background:var(--blue);color:white}.btn.dark{background:#17233c;color:white}.btn.ghost{background:#edf1f7;color:#263550}.btn.danger{background:#fff0f1;color:#a72f45}.view{display:none}.view.active{display:block}.grid{display:grid;gap:14px}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px #20345408}.metric{font-size:25px;font-weight:760;letter-spacing:-.5px}.label,.muted,.mini{color:var(--muted)}.label{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.04em}.mini{font-size:12px}.positive{color:var(--teal)}.negative{color:var(--red)}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:16px 0 8px}.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font-size:12px;font-weight:650;color:#52617a}.field input,.field select{padding:11px;border:1px solid #dbe2ed;border-radius:9px;font:inherit;min-width:0;width:100%;background:white;color:var(--ink)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .btn{flex:0 0 auto}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:#63718a;font-size:11px;text-transform:uppercase;letter-spacing:.04em}.hint{background:#f0f5ff;border-radius:10px;padding:11px;color:#52617a;font-size:12px;margin-top:12px}.section{margin-top:15px}.pill{display:inline-block;padding:4px 8px;background:#eef2f8;border-radius:20px;font-size:11px;color:#52617a}.status{font-size:12px;margin-top:8px;color:var(--muted);overflow-wrap:anywhere}.chart{width:100%;height:230px;display:block}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.right{text-align:right}footer{padding:28px 0;color:var(--muted);font-size:12px}.hidden{display:none!important}
 @media(max-width:760px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.wrap{padding:13px}.card{padding:14px}.metric{font-size:21px}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:15px}}
 @media(max-width:420px){.formgrid{grid-template-columns:1fr}.four{gap:8px}.tabs button{padding:9px 11px}}
 
-/* Restored V3 finance modules, styled to match FinLearn V4 */
+/* Restored finance modules, styled for CashFlow 360 */
 .legacy .three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .legacy .big{font-size:27px;font-weight:850;color:#214de0;overflow-wrap:anywhere}
 .legacy .bar{height:10px;background:#e9edf5;border-radius:20px;display:flex;overflow:hidden;margin:13px 0}
@@ -110,10 +110,36 @@ table tbody tr:hover{background:#f7f9ff}
   .card h2{font-size:16px}
 }
 
+
+/* CashFlow 360 transposed record tables */
+.tablewrap table{width:max-content;min-width:100%;table-layout:auto}
+.tablewrap table thead th{
+  position:sticky;top:0;z-index:3;background:#eef2ff;color:#435477;
+  min-width:145px;white-space:nowrap;text-align:left
+}
+.tablewrap table thead th:first-child{
+  position:sticky;left:0;z-index:5;min-width:170px;background:#e5ebff
+}
+.tablewrap table tbody th[scope="row"]{
+  position:sticky;left:0;z-index:2;min-width:170px;max-width:220px;
+  background:#f3f5ff;color:#34496e;text-transform:none;letter-spacing:0;
+  font-size:12px;font-weight:760;white-space:normal;text-align:left
+}
+.tablewrap table td{
+  min-width:145px;max-width:270px;white-space:normal;vertical-align:top
+}
+.tablewrap table tbody tr:nth-child(even) td{background:#fbfcff}
+.tablewrap table tbody tr:hover td{background:#f3f7ff}
+.tablewrap table .btn{white-space:nowrap}
+.tablewrap:before{
+  content:"Field names run down the left; each record is a column. Scroll horizontally to compare more records.";
+  display:block;margin:0 0 9px;color:#697995;font-size:11px
+}
+
 </style>
 </head>
 <body>
-<header><div><strong>FinLearn <span style="color:#8da7ff">V4</span></strong><br><small>Investment analytics · India · INR</small></div><div class="row" style="flex:0 1 auto"><span id="cloudBadge" class="pill">Local mode</span><button class="btn ghost" id="authBtn" onclick="openCloud()">Cloud sync setup</button></div></header>
+<header><div><strong>CashFlow <span style="color:#8da7ff">360</span></strong><br><small>Investment analytics · India · INR</small></div><div class="row" style="flex:0 1 auto"><span id="cloudBadge" class="pill">Local mode</span><button class="btn ghost" id="authBtn" onclick="openCloud()">Cloud sync setup</button></div></header>
 <main class="wrap">
 <nav class="tabs" id="tabs">
 <button class="active" data-tab="home">Overview</button><button data-tab="portfolio">Portfolio</button><button data-tab="networth">Net worth</button><button data-tab="retire">Retirement & FIRE</button><button data-tab="loans">Loans & cards</button><button data-tab="budget">Budget</button><button data-tab="calc">Calculators</button><button data-tab="learn">Learn</button><button data-tab="flows">Cash flows / XIRR</button><button data-tab="bench">Benchmarks</button><button data-tab="tax">Tax planner</button><button data-tab="cloud">Cloud & backup</button>
@@ -213,7 +239,7 @@ table tbody tr:hover{background:#f7f9ff}
 <div id="securityStatus" class="status">No PIN configured.</div>
 <div class="hint">This is a convenience lock, not strong security. It does not encrypt your financial data. Do not store bank passwords, card numbers or other secrets here.</div></div>
 </section>
-<footer>FinLearn V4 · Educational use only · Not investment, legal or tax advice. Market data may be delayed or unavailable. Keep backups of your records.</footer>
+<footer>CashFlow 360 · Educational use only · Not investment, legal or tax advice. Market data may be delayed or unavailable. Keep backups of your records.</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -250,22 +276,61 @@ const val = id => Math.max(0, Number($(id)?.value) || 0);
 let nw = data.nw, debts = data.debts, tx = data.tx;
 function save(k, rows) { data[k] = rows; if (k === 'nw') nw = rows; if (k === 'debts') debts = rows; if (k === 'tx') tx = rows; persist(); }
 function addNW(){let name=$('nwName').value.trim(),a=val('nwAmount');if(!name||!a){alert('Enter a description and value.');return}nw.push({name,type:$('nwType').value,cat:$('nwCategory').value,a});save('nw',nw);$('nwName').value='';$('nwAmount').value='';renderNW()}
-function delNW(i){nw.splice(i,1);save('nw',nw);renderNW()}function renderNW(){let a=nw.filter(x=>x.type==='asset').reduce((s,x)=>s+x.a,0),l=nw.filter(x=>x.type==='liability').reduce((s,x)=>s+x.a,0);$('netValue').textContent=money(a-l);$('assetTotal').textContent=money(a);$('liabTotal').textContent=money(l);$('nwBar').style.width=(a+l?100*a/(a+l):50)+'%';$('nwBar2').style.width=(a+l?100*l/(a+l):50)+'%';$('nwRows').innerHTML=nw.length?nw.map((x,i)=>`<tr><td>${safe(x.name)}</td><td>${safe(x.cat)}</td><td>${x.type}</td><td>${money(x.a)}</td><td><button class="btn alt tiny" onclick="delNW(${i})">Delete</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No entries added.</td></tr>';$('homeNet').textContent=money(a-l)+' net worth · '+money(a)+' assets';$('kNet').textContent=money(a-l);updateHome()}
+function delNW(i){nw.splice(i,1);save('nw',nw);renderNW()}
+function renderNW(){
+  let a=nw.filter(x=>x.type==='asset').reduce((s,x)=>s+x.a,0),l=nw.filter(x=>x.type==='liability').reduce((s,x)=>s+x.a,0);
+  $('netValue').textContent=money(a-l);$('assetTotal').textContent=money(a);$('liabTotal').textContent=money(l);
+  $('nwBar').style.width=(a+l?100*a/(a+l):50)+'%';$('nwBar2').style.width=(a+l?100*l/(a+l):50)+'%';
+  renderTransposedTable('nwRows',nw,[
+    {label:'Description',render:x=>safe(x.name)},
+    {label:'Category',render:x=>safe(x.cat)},
+    {label:'Type',render:x=>safe(x.type)},
+    {label:'Value',render:x=>money(x.a)},
+    {label:'Action',render:(x,i)=>'<button class="btn alt tiny" onclick="delNW('+i+')">Delete</button>'}
+  ],'No entries added.');
+  $('homeNet').textContent=money(a-l)+' net worth · '+money(a)+' assets';$('kNet').textContent=money(a-l);updateHome()
+}
 function addDebt(){let name=$('debtName').value.trim(),b=val('balance');if(!name||!b){alert('Enter account name and balance.');return}debts.push({name,type:$('debtType').value,b,rate:val('debtRate'),pay:val('payment'),limit:val('creditLimit')});save('debts',debts);$('debtName').value='';$('balance').value='';$('payment').value='';$('creditLimit').value='';renderDebts()}
-function delDebt(i){debts.splice(i,1);save('debts',debts);renderDebts()}function renderDebts(){let b=debts.reduce((s,x)=>s+x.b,0),pay=debts.reduce((s,x)=>s+x.pay,0),cb=debts.filter(x=>x.type==='Credit card'),used=cb.reduce((s,x)=>s+x.b,0),lim=cb.reduce((s,x)=>s+x.limit,0),util=lim?100*used/lim:null;$('debtTotal').textContent=money(b);$('debtPayment').textContent=money(pay);$('utilization').textContent=util===null?'—':util.toFixed(1)+'%';$('debtRows').innerHTML=debts.length?debts.map((x,i)=>`<tr><td>${safe(x.name)}</td><td>${x.type}</td><td>${money(x.b)}</td><td>${x.rate}%</td><td>${money(x.pay)}</td><td>${x.type==='Credit card'&&x.limit?(100*x.b/x.limit).toFixed(1)+'%':'—'}</td><td><button class="btn alt tiny" onclick="delDebt(${i})">Delete</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No debt accounts added.</td></tr>';$('kEmi').textContent=money(pay);updateHome()}
+function delDebt(i){debts.splice(i,1);save('debts',debts);renderDebts()}
+function renderDebts(){
+  let b=debts.reduce((s,x)=>s+x.b,0),pay=debts.reduce((s,x)=>s+x.pay,0),cb=debts.filter(x=>x.type==='Credit card'),used=cb.reduce((s,x)=>s+x.b,0),lim=cb.reduce((s,x)=>s+x.limit,0),util=lim?100*used/lim:null;
+  $('debtTotal').textContent=money(b);$('debtPayment').textContent=money(pay);$('utilization').textContent=util===null?'—':util.toFixed(1)+'%';
+  renderTransposedTable('debtRows',debts,[
+    {label:'Account',render:x=>safe(x.name)},
+    {label:'Type',render:x=>safe(x.type)},
+    {label:'Outstanding',render:x=>money(x.b)},
+    {label:'Interest rate',render:x=>safe(x.rate)+'%'},
+    {label:'Monthly payment',render:x=>money(x.pay)},
+    {label:'Utilization',render:x=>x.type==='Credit card'&&x.limit?(100*x.b/x.limit).toFixed(1)+'%':'—'},
+    {label:'Action',render:(x,i)=>'<button class="btn alt tiny" onclick="delDebt('+i+')">Delete</button>'}
+  ],'No debt accounts added.');
+  $('kEmi').textContent=money(pay);updateHome()
+}
 function updateHome(){let assets=nw.filter(x=>x.type==='asset').reduce((s,x)=>s+x.a,0),liabs=nw.filter(x=>x.type==='liability').reduce((s,x)=>s+x.a,0);$('kNet').textContent=money(assets-liabs)}
 function retireCalc(){let age=val('age'),ra=val('retAge'),years=Math.max(0,ra-age),exp=val('monthlyExp')*12,inf=val('infl')/100,post=val('postReturn')/100,pre=val('preReturn')/100,dur=val('retYears'),current=val('retSavings');if(years<=0||dur<=0){alert('Retirement age must be above current age and duration must be positive.');return}let annualAtRet=exp*Math.pow(1+inf,years),real=(post-inf)/(1+inf),corpus=real>0?annualAtRet*(1-Math.pow(1+real,-dur))/real:annualAtRet*dur;let m=years*12,rm=pre/12,sipNeeded=m?Math.max(0,(corpus-current*Math.pow(1+rm,m))*rm/(Math.pow(1+rm,m)-1)):0;if(rm===0)sipNeeded=Math.max(0,(corpus-current)/Math.max(1,m));$('retOutput').innerHTML=`<div class="big">${money(corpus)}</div><div class="mini">Estimated corpus required at retirement</div><div class="row"><span>Annual expenses at retirement</span><b>${money(annualAtRet)}</b></div><div class="row"><span>Current savings future value</span><b>${money(current*Math.pow(1+rm,m))}</b></div><div class="row"><span>Additional monthly SIP estimate</span><b>${money(sipNeeded)}</b></div><div class="row"><span>Years to retirement</span><b>${years}</b></div><div class="hint">Simplified real-return annuity model. It does not model taxes, pension, EPF/PPF cash flows, changing spending, healthcare shocks or sequence risk.</div>`}
 function fireCalc(){let annual=val('fireExp'),mult=val('fireMultiple'),current=val('fireCurrent'),target=annual*mult;$('fireOut').innerHTML=`<div class="big">${money(target)}</div><div class="row"><span>Annual expenses</span><b>${money(annual)}</b></div><div class="row"><span>Target multiple</span><b>${mult}×</b></div><div class="row"><span>Current corpus</span><b>${money(current)}</b></div><div class="row"><span>Gap to target</span><b>${money(Math.max(0,target-current))}</b></div>`;$('kFire').textContent=money(target)}
-function addTx(){let d=$('txDesc').value.trim(),a=val('txAmount');if(!d||!a){alert('Enter description and amount.');return}tx.unshift({d,a,t:$('txType').value,c:$('txCat').value});save('tx',tx);$('txDesc').value='';$('txAmount').value='';renderTx()}function delTx(i){tx.splice(i,1);save('tx',tx);renderTx()}function clearTx(){if(confirm('Clear transactions?')){tx=[];save('tx',tx);renderTx()}}function renderTx(){let inc=tx.filter(x=>x.t==='income').reduce((s,x)=>s+x.a,0),out=tx.filter(x=>x.t==='expense').reduce((s,x)=>s+x.a,0);$('cashIn').textContent=money(inc);$('cashOut').textContent=money(out);$('cashNet').textContent=money(inc-out);if($('homeBudget'))$('homeBudget').textContent='Income '+money(inc)+' · Expenses '+money(out)+' · Net '+money(inc-out);$('txRows').innerHTML=tx.length?tx.map((x,i)=>`<tr><td>${safe(x.d)}</td><td>${safe(x.c)}</td><td>${x.t}</td><td>${money(x.a)}</td><td><button class="btn alt tiny" onclick="delTx(${i})">Delete</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No transactions yet.</td></tr>'}
+function addTx(){let d=$('txDesc').value.trim(),a=val('txAmount');if(!d||!a){alert('Enter description and amount.');return}tx.unshift({d,a,t:$('txType').value,c:$('txCat').value});save('tx',tx);$('txDesc').value='';$('txAmount').value='';renderTx()}function delTx(i){tx.splice(i,1);save('tx',tx);renderTx()}function clearTx(){if(confirm('Clear transactions?')){tx=[];save('tx',tx);renderTx()}}
+function renderTx(){
+  let inc=tx.filter(x=>x.t==='income').reduce((s,x)=>s+x.a,0),out=tx.filter(x=>x.t==='expense').reduce((s,x)=>s+x.a,0);
+  $('cashIn').textContent=money(inc);$('cashOut').textContent=money(out);$('cashNet').textContent=money(inc-out);
+  if($('homeBudget'))$('homeBudget').textContent='Income '+money(inc)+' · Expenses '+money(out)+' · Net '+money(inc-out);
+  renderTransposedTable('txRows',tx,[
+    {label:'Description',render:x=>safe(x.d)},
+    {label:'Category',render:x=>safe(x.c)},
+    {label:'Type',render:x=>safe(x.t)},
+    {label:'Amount',render:x=>money(x.a)},
+    {label:'Action',render:(x,i)=>'<button class="btn alt tiny" onclick="delTx('+i+')">Delete</button>'}
+  ],'No transactions yet.');
+}
 const calcDefs={sip:[['p','Monthly SIP (₹)',5000],['r','Annual return (%)',12],['y','Years',10]],lump:[['p','One-time amount (₹)',100000],['r','Annual return (%)',10],['y','Years',10]],emi:[['p','Loan amount (₹)',1000000],['r','Annual interest (%)',10],['y','Years',5]],fd:[['p','Deposit (₹)',100000],['r','Annual rate (%)',7],['y','Years',3]],inflation:[['p',"Today's amount (₹)",100000],['r','Inflation (%)',6],['y','Years',10]]};function drawCalc(){$('calcFields').innerHTML=calcDefs[$('calcType').value].map(([id,l,x])=>`<div class="field"><label>${l}</label><input id="c${id}" type="number" min="0" value="${x}" oninput="runCalc()"></div>`).join('');runCalc()}function runCalc(){let k=$('calcType').value,p=val('cp'),r=val('cr'),y=val('cy'),out='';if(k==='sip'){let m=r/1200,n=y*12,f=m?p*((Math.pow(1+m,n)-1)/m)*(1+m):p*n;out=`<div class="big">${money(f)}</div><div class="row"><span>Invested</span><b>${money(p*n)}</b></div><div class="row"><span>Estimated gain</span><b>${money(f-p*n)}</b></div>`}if(k==='lump'||k==='fd'){let f=p*Math.pow(1+r/100,y);out=`<div class="big">${money(f)}</div><div class="row"><span>Principal</span><b>${money(p)}</b></div><div class="row"><span>Estimated gain</span><b>${money(f-p)}</b></div>`}if(k==='emi'){let n=y*12,m=r/1200,e=m?p*m*Math.pow(1+m,n)/(Math.pow(1+m,n)-1):p/n;out=`<div class="big">${money(e)} / month</div><div class="row"><span>Total repayment</span><b>${money(e*n)}</b></div><div class="row"><span>Total interest</span><b>${money(e*n-p)}</b></div>`}if(k==='inflation'){out=`<div class="big">${money(p*Math.pow(1+r/100,y))}</div><div class="mini">Future amount needed to match today's purchasing power.</div><div class="row"><span>Purchasing power of fixed amount</span><b>${money(p/Math.pow(1+r/100,y))}</b></div>`}$('calcResult').innerHTML=out}
 
 function exportBudgetCSV(){
   const rows=[['description','amount','type','category'],...tx.map(x=>[x.d,x.a,x.t,x.c])];
-  download('finlearn-transactions.csv',rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n'),'text/csv');
+  download('cashflow360-transactions.csv',rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n'),'text/csv');
 }
 function exportHistoryCSV(){
   const rows=[['date','portfolioValue','investedCost'],...data.snapshots.map(x=>[x.date,x.value,x.cost])];
-  download('finlearn-history.csv',rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n'),'text/csv');
+  download('cashflow360-history.csv',rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n'),'text/csv');
 }
 async function digestPin(pin){
  const bytes=new TextEncoder().encode(pin);if(window.crypto&&crypto.subtle){const hash=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,'0')).join('');}
@@ -277,24 +342,56 @@ async function setDashboardPin(){
 }
 function lockDashboard(){
  if(!localStorage.getItem('finlearn_pin_hash')){alert('Set a PIN first.');return;}
- document.body.insertAdjacentHTML('beforeend',`<div id="lockScreen" style="position:fixed;inset:0;background:#14233d;z-index:9999;display:grid;place-items:center;padding:20px"><div style="background:white;padding:28px;border-radius:16px;width:min(360px,100%)"><h2>FinLearn Pro is locked</h2><p class="muted">Enter your local dashboard PIN.</p><input id="unlockPin" type="password" inputmode="numeric" maxlength="12" style="padding:12px;width:100%;border:1px solid #dce3ed;border-radius:8px"><button class="btn" style="width:100%;margin-top:12px" onclick="unlockDashboard()">Unlock dashboard</button><p id="unlockError" class="negative"></p></div></div>`);
+ document.body.insertAdjacentHTML('beforeend',`<div id="lockScreen" style="position:fixed;inset:0;background:#14233d;z-index:9999;display:grid;place-items:center;padding:20px"><div style="background:white;padding:28px;border-radius:16px;width:min(360px,100%)"><h2>CashFlow 360 is locked</h2><p class="muted">Enter your local dashboard PIN.</p><input id="unlockPin" type="password" inputmode="numeric" maxlength="12" style="padding:12px;width:100%;border:1px solid #dce3ed;border-radius:8px"><button class="btn" style="width:100%;margin-top:12px" onclick="unlockDashboard()">Unlock dashboard</button><p id="unlockError" class="negative"></p></div></div>`);
 }
 async function unlockDashboard(){const pin=$('unlockPin').value,stored=localStorage.getItem('finlearn_pin_hash');if(await digestPin(pin)===stored){$('lockScreen').remove();}else $('unlockError').textContent='Incorrect PIN. Try again.';}
 
 
+
+function renderTransposedTable(bodyId, records, fields, emptyText) {
+  const body = $(bodyId), table = body?.closest('table'), head = table?.querySelector('thead');
+  if (!body || !table || !head) return;
+  if (!records.length) {
+    head.innerHTML = '<tr><th scope="col">Field</th><th scope="col">Details</th></tr>';
+    body.innerHTML = '<tr><td colspan="2" class="empty">' + safe(emptyText) + '</td></tr>';
+    return;
+  }
+  head.innerHTML = '<tr><th scope="col">Field</th>' +
+    records.map((_, i) => '<th scope="col">Record ' + (i + 1) + '</th>').join('') + '</tr>';
+  body.innerHTML = fields.map(field =>
+    '<tr><th scope="row">' + safe(field.label) + '</th>' +
+    records.map((record, i) => '<td>' + field.render(record, i) + '</td>').join('') +
+    '</tr>'
+  ).join('');
+}
+
 function renderAll(){let cost=data.holdings.reduce((s,h)=>s+h.units*h.buy,0),value=data.holdings.reduce((s,h)=>s+h.units*h.price,0),gain=value-cost;
 $('mCost').textContent=money(cost);$('mValue').textContent=money(value);$('mGain').textContent=money(gain);$('mGain').className='metric '+(gain>=0?'positive':'negative');$('mReturn').textContent=(cost?gain/cost*100:0).toFixed(2)+'%';
-$('holdingRows').innerHTML=data.holdings.map(h=>{let c=h.units*h.buy,v=h.units*h.price;return `<tr><td>${safe(h.name)}<div class="mini">${safe(h.symbol||h.isin||'')}</div></td><td>${safe(h.type)}</td><td>${h.units}</td><td>${money(h.buy)}</td><td>${money(h.price)}</td><td>${money(v)}</td><td class="${v>=c?'positive':'negative'}">${money(v-c)}</td><td><button class="btn danger" onclick="removeHolding('${h.id}')">Delete</button></td></tr>`}).join('')||'<tr><td colspan="8">No holdings added yet.</td></tr>';
-$('flowRows').innerHTML=data.flows.map(f=>`<tr><td>${f.date}</td><td>${safe(f.desc)}</td><td class="${f.amount>=0?'positive':'negative'}">${money(f.amount)}</td><td><button class="btn danger" onclick="removeFlow('${f.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="4">No cash flows recorded.</td></tr>';
+renderTransposedTable('holdingRows', data.holdings, [
+  {label:'Investment',render:h=>safe(h.name)+'<div class="mini">'+safe(h.symbol||h.isin||'')+'</div>'},
+  {label:'Asset class',render:h=>safe(h.type)},
+  {label:'Units',render:h=>safe(h.units)},
+  {label:'Buy average',render:h=>money(h.buy)},
+  {label:'Current price / NAV',render:h=>money(h.price)},
+  {label:'Current value',render:h=>money(h.units*h.price)},
+  {label:'Gain / loss',render:h=>{let g=h.units*(h.price-h.buy);return '<span class="'+(g>=0?'positive':'negative')+'">'+money(g)+'</span>'}},
+  {label:'Action',render:h=>'<button class="btn danger" onclick="removeHolding(\''+safe(h.id)+'\')">Delete</button>'}
+], 'No holdings added yet.');;
+renderTransposedTable('flowRows', data.flows, [
+  {label:'Date',render:f=>safe(f.date)},
+  {label:'Description',render:f=>safe(f.desc)},
+  {label:'Cash flow',render:f=>'<span class="'+(f.amount>=0?'positive':'negative')+'">'+money(f.amount)+'</span>'},
+  {label:'Action',render:f=>'<button class="btn danger" onclick="removeFlow(\''+safe(f.id)+'\')">Delete</button>'}
+], 'No cash flows recorded.');;
 $('snapshotList').innerHTML=data.snapshots.slice().reverse().map(s=>`${s.date}: <b>${money(s.value)}</b>`).join('<br>')||'No snapshots yet.';
 calculateXirr();drawCharts();renderNW();renderDebts();renderTx();}
 function saveSnapshot(){let value=data.holdings.reduce((s,h)=>s+h.units*h.price,0),cost=data.holdings.reduce((s,h)=>s+h.units*h.buy,0),date=new Date().toISOString().slice(0,10);data.snapshots.push({date,value,cost});persist();}
 function drawLine(canvas,values){let c=$(canvas),w=c.clientWidth||500,h=230,dpr=devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;let x=c.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,w,h);if(!values.length){x.fillStyle='#68768d';x.fillText('No data yet',12,24);return;}let vals=values.map(v=>v.value),mn=Math.min(...vals)*.95,mx=Math.max(...vals)*1.05,sp=mx-mn||1,p=25;x.strokeStyle='#e5eaf2';for(let i=0;i<4;i++){let y=p+i*(h-2*p)/3;x.beginPath();x.moveTo(p,y);x.lineTo(w-p,y);x.stroke();}x.beginPath();vals.forEach((v,i)=>{let xx=vals.length===1?w/2:p+i*(w-2*p)/(vals.length-1),yy=h-p-(v-mn)/sp*(h-2*p);i?x.lineTo(xx,yy):x.moveTo(xx,yy)});x.strokeStyle='#315efb';x.lineWidth=2.5;x.stroke();}
 function drawCharts(){drawLine('historyChart',data.snapshots);let c=$('allocationChart'),w=c.clientWidth||500,h=230,dpr=devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;let ctx=c.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);let g={};data.holdings.forEach(x=>g[x.type]=(g[x.type]||0)+x.units*x.price);let entries=Object.entries(g),total=entries.reduce((s,x)=>s+x[1],0);if(!total){ctx.fillStyle='#68768d';ctx.fillText('Add holdings to view allocation',12,25);$('allocationLegend').textContent='';return;}let colors=['#315efb','#0c9585','#f2a541','#9b70d6','#df6c8c','#5c8eb5','#8291a7'],start=-Math.PI/2;entries.forEach(([name,val],i)=>{let end=start+val/total*Math.PI*2;ctx.beginPath();ctx.moveTo(w/2,h/2);ctx.arc(w/2,h/2,Math.min(w,h)*.37,start,end);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();start=end;});$('allocationLegend').textContent=entries.map(([n,v])=>`${n}: ${(v/total*100).toFixed(1)}%`).join(' · ');}
-function exportCSV(){let rows=[['name','type','units','buyPrice','currentPrice','symbol','isin'],...data.holdings.map(h=>[h.name,h.type,h.units,h.buy,h.price,h.symbol,h.isin])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('finlearn-holdings.csv',csv,'text/csv');}
+function exportCSV(){let rows=[['name','type','units','buyPrice','currentPrice','symbol','isin'],...data.holdings.map(h=>[h.name,h.type,h.units,h.buy,h.price,h.symbol,h.isin])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('cashflow360-holdings.csv',csv,'text/csv');}
 function importCSV(){let f=$('importFile').files[0];if(!f)return alert('Choose a CSV file.');f.text().then(t=>{let lines=t.trim().split(/\r?\n/).map(l=>l.split(','));let heads=lines.shift().map(x=>x.replace(/^"|"$/g,''));let idx=k=>heads.indexOf(k);let n=0;lines.forEach(r=>{let get=k=>(r[idx(k)]||'').replace(/^"|"$/g,'');let h={id:crypto.randomUUID(),name:get('name'),type:get('type')||'Other',units:+get('units'),buy:+get('buyPrice'),price:+get('currentPrice'),symbol:get('symbol'),isin:get('isin')};if(h.name&&h.units>0){data.holdings.push(h);n++;}});persist();alert(n+' holdings imported.');});}
 function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
-function downloadBackup(){download('finlearn-v4-backup.json',JSON.stringify(data,null,2),'application/json');}
+function downloadBackup(){download('cashflow360-backup.json',JSON.stringify(data,null,2),'application/json');}
 function restoreBackup(){$('backupInput').click();}
 $('backupInput').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.holdings)||!Array.isArray(d.flows)||!Array.isArray(d.snapshots))throw Error('Invalid backup');if(confirm('Replace current local data with this backup?')){data=d;data.nw ||= [];data.debts ||= [];data.tx ||= [];nw=data.nw;debts=data.debts;tx=data.tx;persist();}}catch(err){alert('Could not restore: '+err.message);}});
 function compareBenchmark(){let s=num('bStart'),e=num('bEnd'),p=num('bPortfolio');if(s<=0||e<0)return alert('Enter valid benchmark levels.');let b=(e/s-1)*100;$('bReturn').textContent=b.toFixed(2)+'%';$('bExcess').textContent=(p-b).toFixed(2)+' pp';}
