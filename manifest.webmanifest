@@ -1,10 +1,10 @@
 {
-  "name": "FinLearn V4 Investment Analytics",
-  "short_name": "FinLearn V4",
+  "name": "CashFlow 360 — Personal Finance & Investment Analytics",
+  "short_name": "CashFlow 360",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f4f7fb",
-  "theme_color": "#101b35",
-  "description": "Personal investment analytics platform",
+  "background_color": "#f5f7fc",
+  "theme_color": "#1e3a70",
+  "description": "Personal finance, investment tracking, net worth, budgeting and retirement planning.",
   "icons": []
 }
