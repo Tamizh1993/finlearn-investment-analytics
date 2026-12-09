@@ -240,6 +240,100 @@ table tbody tr:hover{background:#f7f9ff}
 .demo-actions{display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
 @media(max-width:680px){.demo-panel{align-items:stretch;flex-direction:column}.demo-actions{flex-direction:row;flex-wrap:wrap}}
 
+
+/* Mobile-first refinements: compact section menu, touch-friendly cards and forms */
+.mobile-menu-toggle{display:none}
+html,body{max-width:100%;overflow-x:hidden}
+.app-shell,.main-column,.main-column>.wrap{min-width:0}
+.main-column>header{min-height:76px}
+.table,.tablewrap{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+@media(max-width:680px){
+  .app-shell{display:flex;flex-direction:column;width:100%;min-height:100vh}
+  .main-column{display:contents}
+  .main-column>header{
+    order:0;position:sticky;top:0;z-index:1000;width:100%;
+    min-height:0;padding:12px 13px;gap:10px;align-items:flex-start;
+    box-shadow:0 5px 18px #17284a24
+  }
+  .main-column>header>div:first-child{flex:1 1 100%;min-width:0}
+  .main-column>header strong{font-size:17px;line-height:1.25}
+  .main-column>header small{font-size:11px}
+  .main-column>header .row{
+    flex:1 1 100%!important;width:100%;justify-content:flex-start;
+    gap:7px;align-items:center
+  }
+  .main-column>header .row .pill{flex:0 0 auto}
+  .main-column>header .row .btn{min-height:42px;padding:9px 11px;font-size:12px}
+  .mobile-menu-toggle{display:inline-flex!important;align-items:center;justify-content:center}
+  .sidebar{
+    order:1;width:100%;height:auto;max-height:none;overflow:visible;
+    position:relative;top:auto;padding:8px 12px 10px;
+    border-right:0;border-bottom:1px solid #e2e8f1;
+    box-shadow:0 3px 12px #1e315008;background:#fff
+  }
+  .sidebar-brand{padding:2px 6px 4px;border:0}
+  .sidebar-brand strong{font-size:17px}
+  .sidebar-brand small{font-size:10px;margin-top:1px}
+  .sidebar-caption{display:none}
+  .sidebar-nav{display:none!important}
+  .sidebar.mobile-open .sidebar-nav{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:5px!important;padding:10px 0 2px!important;margin-top:7px;
+    border-top:1px solid #edf0f6
+  }
+  .sidebar-nav button{
+    min-height:44px;padding:8px 9px!important;font-size:12px!important;
+    gap:7px;border-radius:9px!important
+  }
+  .nav-symbol{flex:0 0 23px;width:23px;height:23px;font-size:14px}
+  .sidebar-footer{display:none}
+  .main-column>.wrap{
+    order:2;width:100%;max-width:none;margin:0;
+    padding:13px 11px calc(24px + env(safe-area-inset-bottom))
+  }
+  .grid{gap:10px}
+  .grid.two,.legacy .three{grid-template-columns:minmax(0,1fr)}
+  .grid.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .card{min-width:0;padding:13px;border-radius:14px}
+  .card h2{font-size:15px;line-height:1.35;margin-bottom:10px}
+  .metric{font-size:clamp(18px,5vw,22px);overflow-wrap:anywhere}
+  .label{font-size:10px;letter-spacing:.025em}
+  .mini,.muted{overflow-wrap:anywhere}
+  .formgrid,.legacy .formgrid{grid-template-columns:minmax(0,1fr);gap:0}
+  .field{min-width:0}
+  .field input,.field select{min-height:44px;font-size:16px}
+  .btn{min-height:42px}
+  .row{gap:8px}
+  .row .btn{max-width:100%}
+  .demo-panel{gap:12px}
+  .demo-actions{width:100%}
+  .demo-actions .btn{flex:1 1 auto}
+  .table,.tablewrap{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden}
+  .table table,.tablewrap table{min-width:max-content;width:max-content}
+  .table table th,.table table td,.tablewrap table th,.tablewrap table td{
+    min-width:128px;max-width:210px;padding:9px 8px;font-size:11px
+  }
+  .table table thead th:first-child,.tablewrap table thead th:first-child,
+  .table table tbody th[scope="row"],.tablewrap table tbody th[scope="row"]{
+    min-width:118px;max-width:145px
+  }
+  .table:before,.tablewrap:before{font-size:9px;line-height:1.4}
+  canvas.chart{width:100%;height:190px}
+  .chart{max-width:100%}
+  .hint{font-size:11px;line-height:1.5}
+  footer{font-size:11px;padding:20px 4px}
+}
+@media(max-width:380px){
+  .grid.four{grid-template-columns:minmax(0,1fr)}
+  .main-column>header{padding:10px}
+  .main-column>.wrap{padding-left:9px;padding-right:9px}
+  .sidebar{padding-left:9px;padding-right:9px}
+  .sidebar-nav button{font-size:11px!important;padding:7px!important}
+  .main-column>header .row .btn{padding:8px 9px;font-size:11px}
+}
+@media(min-width:681px){
+  .mobile-menu-toggle{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -270,7 +364,7 @@ table tbody tr:hover{background:#f7f9ff}
   </div>
 </aside>
 <div class="main-column">
-<header><div><strong>Personal Finance Dashboard</strong><br><small>Investments · Budget · Net worth · Planning</small></div><div class="row" style="flex:0 1 auto"><span id="cloudBadge" class="pill">Local mode</span><button class="btn ghost" id="authBtn" onclick="openCloud()">Cloud sync setup</button></div></header>
+<header><div><strong>Personal Finance Dashboard</strong><br><small>Investments · Budget · Net worth · Planning</small></div><div class="row" style="flex:0 1 auto"><button class="btn ghost mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-controls="tabs" aria-expanded="false" onclick="toggleMobileMenu()">☰ Sections</button><span id="cloudBadge" class="pill">Local mode</span><button class="btn ghost" id="authBtn" onclick="openCloud()">Cloud sync setup</button></div></header>
 <main class="wrap">
 <section class="view active" id="home">
 <div class="card demo-panel" id="demoPanel">
@@ -421,7 +515,20 @@ function persist(){
   if(user&&!isDemoMode)syncCloud();
 }
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));drawCharts();}));
+function toggleMobileMenu(force){
+  const sidebar=document.querySelector('.sidebar'),button=$('mobileMenuToggle');
+  if(!sidebar)return;
+  const open=typeof force==='boolean'?force:!sidebar.classList.contains('mobile-open');
+  sidebar.classList.toggle('mobile-open',open);
+  if(button){button.setAttribute('aria-expanded',String(open));button.textContent=open?'✕ Close':'☰ Sections';}
+}
+function closeMobileMenu(){if(window.innerWidth<=680)toggleMobileMenu(false);}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));
+  closeMobileMenu();drawCharts();
+}));
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMobileMenu();});
 function addHolding(){let h={id:crypto.randomUUID(),name:$('pName').value.trim(),type:$('pType').value,units:num('pUnits'),buy:num('pBuy'),price:num('pPrice'),symbol:$('pSymbol').value.trim().toUpperCase(),isin:$('pIsin').value.trim()};if(!h.name||h.units<=0||h.buy<0||h.price<0){alert('Enter a name, positive units and valid prices.');return;}data.holdings.push(h);['pName','pUnits','pBuy','pPrice','pSymbol','pIsin'].forEach(x=>$(x).value='');persist();}
 function removeHolding(id){data.holdings=data.holdings.filter(x=>x.id!==id);persist();}
 function addFlow(){let amount=num('fAmount'),type=$('fType').value;if(!amount||!$('fDate').value){alert('Enter date and amount.');return;}data.flows.push({id:crypto.randomUUID(),date:$('fDate').value,desc:$('fDesc').value||type,amount:type==='investment'?-Math.abs(amount):Math.abs(amount)});persist();calculateXirr();}
@@ -665,7 +772,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     if(!refreshedAfterWorkerUpdate){refreshedAfterWorkerUpdate=true;location.reload();}
   });
-  navigator.serviceWorker.register('./sw.js?v=cashflow360-20261209-7',{updateViaCache:'none'})
+  navigator.serviceWorker.register('./sw.js?v=cashflow360-20261209-8',{updateViaCache:'none'})
     .then(reg=>reg.update())
     .catch(()=>{});
 }
