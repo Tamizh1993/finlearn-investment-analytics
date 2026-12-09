@@ -532,7 +532,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     if(!refreshedAfterWorkerUpdate){refreshedAfterWorkerUpdate=true;location.reload();}
   });
-  navigator.serviceWorker.register('./sw.js?v=cashflow360-20261209-3',{updateViaCache:'none'})
+  navigator.serviceWorker.register('./sw.js?v=cashflow360-20261209-4',{updateViaCache:'none'})
     .then(reg=>reg.update())
     .catch(()=>{});
 }
