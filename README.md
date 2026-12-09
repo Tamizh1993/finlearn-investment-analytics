@@ -31,11 +31,15 @@ Cloud sync is opt-in. Local data is stored in browser localStorage until cloud i
 The first successful sign-in pulls any existing cloud record; subsequent app data changes upsert the user's record.
 
 ## Deploy to GitHub Pages
-1. Create a GitHub repository (public or private; GitHub Pages plan restrictions may apply).
-2. Upload the contents of this folder to the repository root.
-3. In repository Settings → Pages, select Deploy from a branch and choose `main` / root.
-4. Wait for GitHub Pages to publish the site. HTTPS is provided by GitHub Pages.
-5. Use the published URL on mobile, tablet and desktop.
+A GitHub Actions workflow is included at `.github/workflows/pages.yml`. It deploys the site whenever you push to `main`.
+
+1. Open repository **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Open the **Actions** tab and check the **Deploy FinLearn V4 to GitHub Pages** workflow. If needed, choose **Run workflow** on the `main` branch.
+4. After the run succeeds, open the URL shown in the deployment job. For this repository it will normally be `https://tamizh1993.github.io/finlearn-investment-analytics/`.
+5. Open the same HTTPS URL on your phone, tablet and computer. Install it from the browser menu where supported.
+
+The first Pages activation must be completed by a repository administrator in Settings. The deployment workflow cannot enable Pages through the connected GitHub integration permissions.
 
 Netlify / Cloudflare Pages can also host this static folder.
 
