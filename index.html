@@ -225,6 +225,21 @@ table tbody tr:hover{background:#f7f9ff}
   .main-column>.wrap{padding:14px 12px}
 }
 
+
+/* Sample workspace controls */
+.demo-panel{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  margin-bottom:16px;border:1px solid #dbe4ff;
+  background:linear-gradient(112deg,#f0f3ff 0%,#eefaf7 55%,#fff8ed 100%)
+}
+.demo-copy{min-width:0}
+.demo-copy h2{margin:8px 0 5px!important;padding:0!important;background:none!important;border:0!important}
+.demo-copy p{margin:0}
+.demo-badge{display:inline-block;padding:4px 9px;border-radius:20px;background:#e0e8ff;color:#415de0;font-size:10px;font-weight:850;letter-spacing:.08em}
+.demo-status{margin-top:8px;color:#65748e;font-size:11px}
+.demo-actions{display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
+@media(max-width:680px){.demo-panel{align-items:stretch;flex-direction:column}.demo-actions{flex-direction:row;flex-wrap:wrap}}
+
 </style>
 </head>
 <body>
@@ -258,6 +273,18 @@ table tbody tr:hover{background:#f7f9ff}
 <header><div><strong>Personal Finance Dashboard</strong><br><small>Investments · Budget · Net worth · Planning</small></div><div class="row" style="flex:0 1 auto"><span id="cloudBadge" class="pill">Local mode</span><button class="btn ghost" id="authBtn" onclick="openCloud()">Cloud sync setup</button></div></header>
 <main class="wrap">
 <section class="view active" id="home">
+<div class="card demo-panel" id="demoPanel">
+  <div class="demo-copy">
+    <span class="demo-badge">DEMO WORKSPACE</span>
+    <h2>Explore CashFlow 360 with sample data</h2>
+    <p class="mini">Load illustrative Indian-rupee investments, assets, loans, monthly spending and cash flows to preview the dashboard. These are fictional examples, not live market prices or recommendations.</p>
+    <div class="demo-status" id="demoStatus">Your own records will not be overwritten. Sample data can be removed separately.</div>
+  </div>
+  <div class="demo-actions">
+    <button class="btn primary" id="loadDemoBtn" onclick="loadSampleData()">Load sample data</button>
+    <button class="btn ghost hidden" id="removeDemoBtn" onclick="removeSampleData()">Remove sample data</button>
+  </div>
+</div>
 <div class="grid four">
 <div class="card"><div class="label">Invested amount</div><div class="metric" id="mCost">₹0</div></div>
 <div class="card"><div class="label">Current value</div><div class="metric" id="mValue">₹0</div></div>
@@ -485,7 +512,97 @@ function renderTransposedTable(bodyId, records, fields, emptyText) {
   ).join('');
 }
 
+
+const SAMPLE_TAG='cashflow360-demo-v1';
+function sampleDate(monthsAgo){
+  const d=new Date();d.setDate(9);d.setHours(12,0,0,0);d.setMonth(d.getMonth()-monthsAgo);
+  return d.toISOString().slice(0,10);
+}
+function updateDemoPanel(){
+  const isDemo=data.demoSeedId===SAMPLE_TAG;
+  const load=$('loadDemoBtn'),remove=$('removeDemoBtn'),status=$('demoStatus');
+  if(load)load.classList.toggle('hidden',isDemo);
+  if(remove)remove.classList.toggle('hidden',!isDemo);
+  if(status)status.textContent=isDemo
+    ? 'Sample records are loaded. DEMO ONLY — all figures are fictional and can be removed without deleting your own records.'
+    : 'Sample data will only load into an empty workspace. Any existing records are protected.';
+}
+function loadSampleData(){
+  if(data.demoSeedId===SAMPLE_TAG){alert('Sample data is already loaded.');return;}
+  const keys=['holdings','flows','snapshots','nw','debts','tx'];
+  if(keys.some(k=>Array.isArray(data[k])&&data[k].length)){
+    alert('Your workspace already contains financial records. Sample data was not added, so your records stay separate and safe. Export a backup before making any manual changes.');
+    return;
+  }
+  const holdings=[
+    {id:'demo-h-1',name:'Sample Nifty 50 Index Fund',type:'Mutual Fund',units:2200,buy:180,price:205,symbol:'',isin:'',demo:SAMPLE_TAG},
+    {id:'demo-h-2',name:'Sample Flexi Cap Fund',type:'Mutual Fund',units:1500,buy:145,price:162,symbol:'',isin:'',demo:SAMPLE_TAG},
+    {id:'demo-h-3',name:'Sample IT Equity',type:'Indian Equity',units:120,buy:3100,price:3450,symbol:'',isin:'',demo:SAMPLE_TAG},
+    {id:'demo-h-4',name:'Sample Gold ETF',type:'ETF',units:400,buy:55,price:62,symbol:'',isin:'',demo:SAMPLE_TAG}
+  ];
+  const nwRows=[
+    {name:'Savings bank balance',type:'asset',cat:'Cash / Bank',a:250000,demo:SAMPLE_TAG},
+    {name:'Fixed deposit',type:'asset',cat:'Other',a:200000,demo:SAMPLE_TAG},
+    {name:'EPF / PPF / NPS',type:'asset',cat:'EPF / PPF / NPS',a:480000,demo:SAMPLE_TAG},
+    {name:'Residential property',type:'asset',cat:'Property',a:2100000,demo:SAMPLE_TAG},
+    {name:'Vehicle',type:'asset',cat:'Vehicle',a:350000,demo:SAMPLE_TAG},
+    {name:'Investment portfolio',type:'asset',cat:'Mutual funds',a:1132800,demo:SAMPLE_TAG},
+    {name:'Home loan',type:'liability',cat:'Loan',a:1100000,demo:SAMPLE_TAG},
+    {name:'Personal loan',type:'liability',cat:'Loan',a:135000,demo:SAMPLE_TAG},
+    {name:'Credit card outstanding',type:'liability',cat:'Credit card',a:18500,demo:SAMPLE_TAG}
+  ];
+  const debts=[
+    {name:'Sample home loan',type:'Loan',b:1100000,rate:8.5,pay:22000,limit:0,demo:SAMPLE_TAG},
+    {name:'Sample personal loan',type:'Loan',b:135000,rate:11.5,pay:6500,limit:0,demo:SAMPLE_TAG},
+    {name:'Sample credit card',type:'Credit card',b:18500,rate:36,pay:18500,limit:150000,demo:SAMPLE_TAG}
+  ];
+  const tx=[
+    {d:'Monthly salary',a:90000,t:'income',c:'Salary',demo:SAMPLE_TAG},
+    {d:'Savings interest',a:1200,t:'income',c:'Other',demo:SAMPLE_TAG},
+    {d:'House rent',a:16000,t:'expense',c:'Home',demo:SAMPLE_TAG},
+    {d:'Groceries',a:8500,t:'expense',c:'Food',demo:SAMPLE_TAG},
+    {d:'Electricity and internet',a:3200,t:'expense',c:'Utilities',demo:SAMPLE_TAG},
+    {d:'Transport and fuel',a:4500,t:'expense',c:'Transport',demo:SAMPLE_TAG},
+    {d:'School fees',a:6500,t:'expense',c:'Education',demo:SAMPLE_TAG},
+    {d:'Healthcare',a:2500,t:'expense',c:'Health',demo:SAMPLE_TAG},
+    {d:'Shopping',a:3800,t:'expense',c:'Shopping',demo:SAMPLE_TAG},
+    {d:'Home loan EMI',a:22000,t:'expense',c:'Home',demo:SAMPLE_TAG},
+    {d:'Monthly investment SIPs',a:12000,t:'expense',c:'Other',demo:SAMPLE_TAG}
+  ];
+  const flows=[
+    {id:'demo-f-1',date:sampleDate(12),desc:'Initial investment',amount:-400000,demo:SAMPLE_TAG},
+    {id:'demo-f-2',date:sampleDate(9),desc:'Additional investment',amount:-250000,demo:SAMPLE_TAG},
+    {id:'demo-f-3',date:sampleDate(6),desc:'Additional investment',amount:-200000,demo:SAMPLE_TAG},
+    {id:'demo-f-4',date:sampleDate(3),desc:'Monthly investments',amount:-157500,demo:SAMPLE_TAG}
+  ];
+  const snapshotValues=[
+    [12,1010000],[10,1030000],[8,1045000],[6,1068000],[3,1095000],[1,1110000],[0,1132800]
+  ];
+  data.holdings=holdings;data.nw=nwRows;data.debts=debts;data.tx=tx;data.flows=flows;
+  data.snapshots=snapshotValues.map(([months,value])=>({
+    date:sampleDate(months),value,cost:1007500,demo:SAMPLE_TAG
+  }));
+  data.demoSeedId=SAMPLE_TAG;
+  nw=data.nw;debts=data.debts;tx=data.tx;
+  persist();
+  updateDemoPanel();
+  alert('Illustrative sample data loaded. Explore Portfolio, Net worth, Loans, Budget and Cash flows. These figures are fictional.');
+}
+function removeSampleData(){
+  if(data.demoSeedId!==SAMPLE_TAG){alert('No sample dataset is currently loaded.');return;}
+  if(!confirm('Remove only the CashFlow 360 sample records? Your non-sample records will be kept.'))return;
+  const removeDemo=rows=>(Array.isArray(rows)?rows:[]).filter(x=>x.demo!==SAMPLE_TAG);
+  data.holdings=removeDemo(data.holdings);data.nw=removeDemo(data.nw);data.debts=removeDemo(data.debts);
+  data.tx=removeDemo(data.tx);data.flows=removeDemo(data.flows);data.snapshots=removeDemo(data.snapshots);
+  delete data.demoSeedId;
+  nw=data.nw;debts=data.debts;tx=data.tx;
+  persist();
+  updateDemoPanel();
+  alert('Sample records removed. Your other records were kept.');
+}
+
 function renderAll(){let cost=data.holdings.reduce((s,h)=>s+h.units*h.buy,0),value=data.holdings.reduce((s,h)=>s+h.units*h.price,0),gain=value-cost;
+updateDemoPanel();
 $('mCost').textContent=money(cost);$('mValue').textContent=money(value);$('mGain').textContent=money(gain);$('mGain').className='metric '+(gain>=0?'positive':'negative');$('mReturn').textContent=(cost?gain/cost*100:0).toFixed(2)+'%';
 renderTransposedTable('holdingRows', data.holdings, [
   {label:'Investment',render:h=>safe(h.name)+'<div class="mini">'+safe(h.symbol||h.isin||'')+'</div>'},
@@ -532,7 +649,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     if(!refreshedAfterWorkerUpdate){refreshedAfterWorkerUpdate=true;location.reload();}
   });
-  navigator.serviceWorker.register('./sw.js?v=cashflow360-20261209-4',{updateViaCache:'none'})
+  navigator.serviceWorker.register('./sw.js?v=cashflow360-20261209-5',{updateViaCache:'none'})
     .then(reg=>reg.update())
     .catch(()=>{});
 }
