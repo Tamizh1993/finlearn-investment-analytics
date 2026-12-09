@@ -1,0 +1,10 @@
+{
+  "name": "FinLearn V4 Investment Analytics",
+  "short_name": "FinLearn V4",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#101b35",
+  "description": "Personal investment analytics platform",
+  "icons": []
+}
