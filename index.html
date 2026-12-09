@@ -414,5 +414,13 @@ async function signOut(){if(supa)await supa.auth.signOut();user=null;$('cloudBad
 async function syncCloud(pull=false){if(!supa||!user)return;try{if(pull){let {data:rows,error}=await supa.from('user_finance_data').select('payload').eq('user_id',user.id).maybeSingle();if(error)throw error;if(rows?.payload){data=rows.payload;data.nw ||= [];data.debts ||= [];data.tx ||= [];nw=data.nw;debts=data.debts;tx=data.tx;localStorage.setItem(KEY,JSON.stringify(data));renderAll();}else await syncCloud(false);}else{let {error}=await supa.from('user_finance_data').upsert({user_id:user.id,payload:data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;}$('cloudStatus').textContent='Cloud sync successful · '+new Date().toLocaleString();}catch(e){$('cloudStatus').textContent='Cloud sync error: '+e.message;}}
 window.addEventListener('resize',drawCharts);
 $('fDate').value=new Date().toISOString().slice(0,10);initSupabase();renderAll();drawCalc();calcCagr();if(localStorage.getItem('finlearn_pin_hash') && $('securityStatus'))$('securityStatus').textContent='PIN configured on this browser.';
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  let refreshedAfterWorkerUpdate=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!refreshedAfterWorkerUpdate){refreshedAfterWorkerUpdate=true;location.reload();}
+  });
+  navigator.serviceWorker.register('./sw.js?v=cashflow360-20261209-3',{updateViaCache:'none'})
+    .then(reg=>reg.update())
+    .catch(()=>{});
+}
 </script></body></html>
