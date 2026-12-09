@@ -193,7 +193,7 @@ table tbody tr:hover{background:#f7f9ff}
 }
 .sidebar-status-dot{width:8px;height:8px;border-radius:50%;background:#16a085;box-shadow:0 0 0 3px #e4f6f1}
 .main-column{min-width:0;min-height:100vh}
-.main-column>header{padding:17px 28px}
+.main-column>header{position:sticky;top:0;z-index:1000;padding:17px 28px;box-shadow:0 6px 22px #17284a20;backdrop-filter:saturate(140%) blur(10px)}
 .main-column>header strong{font-size:19px}
 .main-column>.wrap{max-width:none;width:100%;margin:0;padding:24px 28px}
 .main-column .tabs{display:none}
@@ -665,7 +665,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     if(!refreshedAfterWorkerUpdate){refreshedAfterWorkerUpdate=true;location.reload();}
   });
-  navigator.serviceWorker.register('./sw.js?v=cashflow360-20261209-6',{updateViaCache:'none'})
+  navigator.serviceWorker.register('./sw.js?v=cashflow360-20261209-7',{updateViaCache:'none'})
     .then(reg=>reg.update())
     .catch(()=>{});
 }
