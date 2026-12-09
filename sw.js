@@ -1,4 +1,4 @@
-const CACHE='cashflow360-static-v3';
+const CACHE='cashflow360-static-v4';
 const APP_SHELL=['./','./index.html','./manifest.webmanifest'];
 
 self.addEventListener('install',event=>{
