@@ -111,29 +111,31 @@ table tbody tr:hover{background:#f7f9ff}
 }
 
 
-/* CashFlow 360 transposed record tables */
-.tablewrap table{width:max-content;min-width:100%;table-layout:auto}
-.tablewrap table thead th{
+/* CashFlow 360 transposed record tables — applies to every record-table container */
+.table,.tablewrap{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.table table,.tablewrap table{width:max-content;min-width:100%;table-layout:auto}
+.table table thead th,.tablewrap table thead th{
   position:sticky;top:0;z-index:3;background:#eef2ff;color:#435477;
-  min-width:145px;white-space:nowrap;text-align:left
+  min-width:150px;max-width:260px;white-space:normal;text-align:left
 }
-.tablewrap table thead th:first-child{
-  position:sticky;left:0;z-index:5;min-width:170px;background:#e5ebff
+.table table thead th:first-child,.tablewrap table thead th:first-child{
+  position:sticky;left:0;z-index:5;min-width:175px;background:#e5ebff
 }
-.tablewrap table tbody th[scope="row"]{
-  position:sticky;left:0;z-index:2;min-width:170px;max-width:220px;
-  background:#f3f5ff;color:#34496e;text-transform:none;letter-spacing:0;
+.table table tbody th[scope="row"],.tablewrap table tbody th[scope="row"]{
+  position:sticky;left:0;z-index:2;min-width:175px;max-width:220px;
+  background:#f0f3ff;color:#34496e;text-transform:none;letter-spacing:0;
   font-size:12px;font-weight:760;white-space:normal;text-align:left
 }
-.tablewrap table td{
-  min-width:145px;max-width:270px;white-space:normal;vertical-align:top
+.table table td,.tablewrap table td{
+  min-width:150px;max-width:280px;white-space:normal;vertical-align:top
 }
-.tablewrap table tbody tr:nth-child(even) td{background:#fbfcff}
-.tablewrap table tbody tr:hover td{background:#f3f7ff}
-.tablewrap table .btn{white-space:nowrap}
-.tablewrap:before{
-  content:"Field names run down the left; each record is a column. Scroll horizontally to compare more records.";
-  display:block;margin:0 0 9px;color:#697995;font-size:11px
+.table table tbody tr:nth-child(even) td,.tablewrap table tbody tr:nth-child(even) td{background:#fbfcff}
+.table table tbody tr:hover td,.tablewrap table tbody tr:hover td{background:#f3f7ff}
+.table table .btn,.tablewrap table .btn{white-space:nowrap}
+.table:before,.tablewrap:before{
+  content:"TRANSPOSED VIEW · Fields down the left · Each record in a column · Scroll sideways to compare";
+  display:block;margin:0 0 10px;color:#566b96;font-size:11px;font-weight:750;
+  letter-spacing:.035em;text-transform:uppercase
 }
 
 </style>
@@ -352,12 +354,17 @@ function renderTransposedTable(bodyId, records, fields, emptyText) {
   const body = $(bodyId), table = body?.closest('table'), head = table?.querySelector('thead');
   if (!body || !table || !head) return;
   if (!records.length) {
-    head.innerHTML = '<tr><th scope="col">Field</th><th scope="col">Details</th></tr>';
-    body.innerHTML = '<tr><td colspan="2" class="empty">' + safe(emptyText) + '</td></tr>';
+    head.innerHTML = '<tr><th scope="col">Field</th><th scope="col">No records yet</th></tr>';
+    body.innerHTML = fields.map(field =>
+      '<tr><th scope="row">' + safe(field.label) + '</th><td class="mini">—</td></tr>'
+    ).join('');
     return;
   }
   head.innerHTML = '<tr><th scope="col">Field</th>' +
-    records.map((_, i) => '<th scope="col">Record ' + (i + 1) + '</th>').join('') + '</tr>';
+    records.map((record, i) => {
+      const label = record.name || record.d || record.desc || record.date || ('Record ' + (i + 1));
+      return '<th scope="col" title="' + safe(label) + '">' + safe(label) + '</th>';
+    }).join('') + '</tr>';
   body.innerHTML = fields.map(field =>
     '<tr><th scope="row">' + safe(field.label) + '</th>' +
     records.map((record, i) => '<td>' + field.render(record, i) + '</td>').join('') +
