@@ -282,7 +282,7 @@ table tbody tr:hover{background:#f7f9ff}
   </div>
   <div class="demo-actions">
     <button class="btn primary" id="loadDemoBtn" onclick="loadSampleData()">Load sample data</button>
-    <button class="btn ghost hidden" id="removeDemoBtn" onclick="removeSampleData()">Remove sample data</button>
+    <button class="btn ghost hidden" id="removeDemoBtn" onclick="removeSampleData()">Exit demo mode</button>
   </div>
 </div>
 <div class="grid four">
@@ -387,8 +387,22 @@ table tbody tr:hover{background:#f7f9ff}
 <script>
 const $=id=>document.getElementById(id), money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2}), num=id=>Number($(id).value)||0;
 const KEY='finlearn_v4_data', CFG='finlearn_v4_supabase';
-let data=JSON.parse(localStorage.getItem(KEY)||'{"holdings":[],"flows":[],"snapshots":[]}');
-const needsV3Migration = !['nw','debts','tx'].every(k=>Object.prototype.hasOwnProperty.call(data,k));
+const DEMO_KEY='cashflow360_demo_data', DEMO_MODE_KEY='cashflow360_demo_mode';
+let isDemoMode=localStorage.getItem(DEMO_MODE_KEY)==='1';
+const EMPTY_DATA=()=>({holdings:[],flows:[],snapshots:[],nw:[],debts:[],tx:[]});
+let data;
+try{
+  if(isDemoMode){
+    const storedDemo=JSON.parse(localStorage.getItem(DEMO_KEY)||'null');
+    if(storedDemo && storedDemo.demoSeedId==='cashflow360-demo-v1') data=storedDemo;
+    else {isDemoMode=false;localStorage.removeItem(DEMO_MODE_KEY);}
+  }
+  if(!data)data=JSON.parse(localStorage.getItem(KEY)||'null')||EMPTY_DATA();
+}catch(e){
+  isDemoMode=false;localStorage.removeItem(DEMO_MODE_KEY);
+  data=JSON.parse(localStorage.getItem(KEY)||'null')||EMPTY_DATA();
+}
+const needsV3Migration = !isDemoMode && !['nw','debts','tx'].every(k=>Object.prototype.hasOwnProperty.call(data,k));
 data.holdings ||= [];data.flows ||= [];data.snapshots ||= [];
 data.nw ||= [];data.debts ||= [];data.tx ||= [];
 if(needsV3Migration){
@@ -399,9 +413,13 @@ if(needsV3Migration){
   if(!data.holdings.length){const old=oldRows('holdings');data.holdings=old.map(h=>({id:crypto.randomUUID(),name:h.name,type:h.type||'Other',units:+h.u||0,buy:+h.buy||0,price:+h.cur||0,symbol:h.symbol||'',isin:''}));}
   if(!data.snapshots.length)data.snapshots=oldRows('snapshots');
 }
-localStorage.setItem(KEY,JSON.stringify(data));
+if(!isDemoMode)localStorage.setItem(KEY,JSON.stringify(data));
 let supa=null,user=null;
-function persist(){localStorage.setItem(KEY,JSON.stringify(data));renderAll();if(user)syncCloud();}
+function persist(){
+  localStorage.setItem(isDemoMode?DEMO_KEY:KEY,JSON.stringify(data));
+  renderAll();
+  if(user&&!isDemoMode)syncCloud();
+}
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));drawCharts();}));
 function addHolding(){let h={id:crypto.randomUUID(),name:$('pName').value.trim(),type:$('pType').value,units:num('pUnits'),buy:num('pBuy'),price:num('pPrice'),symbol:$('pSymbol').value.trim().toUpperCase(),isin:$('pIsin').value.trim()};if(!h.name||h.units<=0||h.buy<0||h.price<0){alert('Enter a name, positive units and valid prices.');return;}data.holdings.push(h);['pName','pUnits','pBuy','pPrice','pSymbol','pIsin'].forEach(x=>$(x).value='');persist();}
@@ -519,28 +537,21 @@ function sampleDate(monthsAgo){
   return d.toISOString().slice(0,10);
 }
 function updateDemoPanel(){
-  const isDemo=data.demoSeedId===SAMPLE_TAG;
   const load=$('loadDemoBtn'),remove=$('removeDemoBtn'),status=$('demoStatus');
-  if(load)load.classList.toggle('hidden',isDemo);
-  if(remove)remove.classList.toggle('hidden',!isDemo);
-  if(status)status.textContent=isDemo
-    ? 'Sample records are loaded. DEMO ONLY — all figures are fictional and can be removed without deleting your own records.'
-    : 'Sample data will only load into an empty workspace. Any existing records are protected.';
+  if(load)load.classList.toggle('hidden',isDemoMode);
+  if(remove)remove.classList.toggle('hidden',!isDemoMode);
+  if(status)status.textContent=isDemoMode
+    ? 'DEMO MODE is active. All figures are fictional. Your personal data is stored separately and has not been changed.'
+    : 'Load a separate demo workspace to explore the app. Your personal records will remain untouched.';
 }
-function loadSampleData(){
-  if(data.demoSeedId===SAMPLE_TAG){alert('Sample data is already loaded.');return;}
-  const keys=['holdings','flows','snapshots','nw','debts','tx'];
-  if(keys.some(k=>Array.isArray(data[k])&&data[k].length)){
-    alert('Your workspace already contains financial records. Sample data was not added, so your records stay separate and safe. Export a backup before making any manual changes.');
-    return;
-  }
+function makeSampleData(){
   const holdings=[
     {id:'demo-h-1',name:'Sample Nifty 50 Index Fund',type:'Mutual Fund',units:2200,buy:180,price:205,symbol:'',isin:'',demo:SAMPLE_TAG},
     {id:'demo-h-2',name:'Sample Flexi Cap Fund',type:'Mutual Fund',units:1500,buy:145,price:162,symbol:'',isin:'',demo:SAMPLE_TAG},
     {id:'demo-h-3',name:'Sample IT Equity',type:'Indian Equity',units:120,buy:3100,price:3450,symbol:'',isin:'',demo:SAMPLE_TAG},
     {id:'demo-h-4',name:'Sample Gold ETF',type:'ETF',units:400,buy:55,price:62,symbol:'',isin:'',demo:SAMPLE_TAG}
   ];
-  const nwRows=[
+  const nw=[
     {name:'Savings bank balance',type:'asset',cat:'Cash / Bank',a:250000,demo:SAMPLE_TAG},
     {name:'Fixed deposit',type:'asset',cat:'Other',a:200000,demo:SAMPLE_TAG},
     {name:'EPF / PPF / NPS',type:'asset',cat:'EPF / PPF / NPS',a:480000,demo:SAMPLE_TAG},
@@ -575,30 +586,35 @@ function loadSampleData(){
     {id:'demo-f-3',date:sampleDate(6),desc:'Additional investment',amount:-200000,demo:SAMPLE_TAG},
     {id:'demo-f-4',date:sampleDate(3),desc:'Monthly investments',amount:-157500,demo:SAMPLE_TAG}
   ];
-  const snapshotValues=[
-    [12,1010000],[10,1030000],[8,1045000],[6,1068000],[3,1095000],[1,1110000],[0,1132800]
-  ];
-  data.holdings=holdings;data.nw=nwRows;data.debts=debts;data.tx=tx;data.flows=flows;
-  data.snapshots=snapshotValues.map(([months,value])=>({
-    date:sampleDate(months),value,cost:1007500,demo:SAMPLE_TAG
-  }));
-  data.demoSeedId=SAMPLE_TAG;
+  const snapshots=[[12,1010000],[10,1030000],[8,1045000],[6,1068000],[3,1095000],[1,1110000],[0,1132800]]
+    .map(([months,value])=>({date:sampleDate(months),value,cost:1007500,demo:SAMPLE_TAG}));
+  return {holdings,flows,snapshots,nw,debts,tx,demoSeedId:SAMPLE_TAG};
+}
+function loadSampleData(){
+  if(isDemoMode){alert('Demo mode is already active.');return;}
+  data=makeSampleData();
+  isDemoMode=true;
+  localStorage.setItem(DEMO_MODE_KEY,'1');
   nw=data.nw;debts=data.debts;tx=data.tx;
   persist();
   updateDemoPanel();
-  alert('Illustrative sample data loaded. Explore Portfolio, Net worth, Loans, Budget and Cash flows. These figures are fictional.');
+  if($('fireExp'))fireCalc();
+  if($('age')&&$('retAge'))retireCalc();
+  alert('Sample workspace loaded. Your personal financial records were kept separately and were not overwritten.');
 }
 function removeSampleData(){
-  if(data.demoSeedId!==SAMPLE_TAG){alert('No sample dataset is currently loaded.');return;}
-  if(!confirm('Remove only the CashFlow 360 sample records? Your non-sample records will be kept.'))return;
-  const removeDemo=rows=>(Array.isArray(rows)?rows:[]).filter(x=>x.demo!==SAMPLE_TAG);
-  data.holdings=removeDemo(data.holdings);data.nw=removeDemo(data.nw);data.debts=removeDemo(data.debts);
-  data.tx=removeDemo(data.tx);data.flows=removeDemo(data.flows);data.snapshots=removeDemo(data.snapshots);
-  delete data.demoSeedId;
+  if(!isDemoMode){alert('Demo mode is not active.');return;}
+  if(!confirm('Exit demo mode and return to your personal workspace? Your sample data will remain saved separately.'))return;
+  isDemoMode=false;
+  localStorage.removeItem(DEMO_MODE_KEY);
+  try{data=JSON.parse(localStorage.getItem(KEY)||'null')||EMPTY_DATA();}
+  catch(e){data=EMPTY_DATA();}
+  data.holdings ||= [];data.flows ||= [];data.snapshots ||= [];
+  data.nw ||= [];data.debts ||= [];data.tx ||= [];
   nw=data.nw;debts=data.debts;tx=data.tx;
-  persist();
-  updateDemoPanel();
-  alert('Sample records removed. Your other records were kept.');
+  renderAll();
+  if(user)syncCloud(true);
+  alert('Returned to your personal workspace. Your original records are restored.');
 }
 
 function renderAll(){let cost=data.holdings.reduce((s,h)=>s+h.units*h.buy,0),value=data.holdings.reduce((s,h)=>s+h.units*h.price,0),gain=value-cost;
@@ -639,9 +655,9 @@ function openCloud(){document.querySelector('[data-tab="cloud"]').click();}
 function saveCloudConfig(){let cfg={url:$('sbUrl').value.trim(),key:$('sbKey').value.trim()};if(!cfg.url||!cfg.key)return alert('Enter the Supabase URL and publishable / anon key.');localStorage.setItem(CFG,JSON.stringify(cfg));initSupabase();$('cloudStatus').textContent='Connection settings saved on this browser.';}
 function initSupabase(){let c=JSON.parse(localStorage.getItem(CFG)||'null');if(!c||!window.supabase)return; supa=window.supabase.createClient(c.url,c.key);$('cloudBadge').textContent='Cloud configured';}
 async function signUp(){if(!supa)return alert('Save Supabase connection settings first.');let {data:res,error}=await supa.auth.signUp({email:$('sbEmail').value,password:$('sbPassword').value});$('cloudStatus').textContent=error?error.message:'Account created. Check your email if confirmation is enabled.';if(res?.user)user=res.user;}
-async function signIn(){if(!supa)return alert('Save Supabase connection settings first.');let {data:res,error}=await supa.auth.signInWithPassword({email:$('sbEmail').value,password:$('sbPassword').value});if(error){$('cloudStatus').textContent=error.message;return;}user=res.user;$('cloudBadge').textContent='Signed in';$('cloudStatus').textContent='Signed in as '+user.email+'. Syncing…';await syncCloud(true);}
+async function signIn(){if(!supa)return alert('Save Supabase connection settings first.');let {data:res,error}=await supa.auth.signInWithPassword({email:$('sbEmail').value,password:$('sbPassword').value});if(error){$('cloudStatus').textContent=error.message;return;}user=res.user;$('cloudBadge').textContent='Signed in';if(isDemoMode){$('cloudStatus').textContent='Signed in. Cloud sync is paused while demo mode is active. Exit demo mode to sync your personal records.';return;}$('cloudStatus').textContent='Signed in as '+user.email+'. Syncing…';await syncCloud(true);}
 async function signOut(){if(supa)await supa.auth.signOut();user=null;$('cloudBadge').textContent='Local mode';$('cloudStatus').textContent='Signed out.';}
-async function syncCloud(pull=false){if(!supa||!user)return;try{if(pull){let {data:rows,error}=await supa.from('user_finance_data').select('payload').eq('user_id',user.id).maybeSingle();if(error)throw error;if(rows?.payload){data=rows.payload;data.nw ||= [];data.debts ||= [];data.tx ||= [];nw=data.nw;debts=data.debts;tx=data.tx;localStorage.setItem(KEY,JSON.stringify(data));renderAll();}else await syncCloud(false);}else{let {error}=await supa.from('user_finance_data').upsert({user_id:user.id,payload:data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;}$('cloudStatus').textContent='Cloud sync successful · '+new Date().toLocaleString();}catch(e){$('cloudStatus').textContent='Cloud sync error: '+e.message;}}
+async function syncCloud(pull=false){if(isDemoMode){if($('cloudStatus'))$('cloudStatus').textContent='Cloud sync paused while demo mode is active.';return;}if(!supa||!user)return;try{if(pull){let {data:rows,error}=await supa.from('user_finance_data').select('payload').eq('user_id',user.id).maybeSingle();if(error)throw error;if(rows?.payload){data=rows.payload;data.nw ||= [];data.debts ||= [];data.tx ||= [];nw=data.nw;debts=data.debts;tx=data.tx;localStorage.setItem(KEY,JSON.stringify(data));renderAll();}else await syncCloud(false);}else{let {error}=await supa.from('user_finance_data').upsert({user_id:user.id,payload:data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;}$('cloudStatus').textContent='Cloud sync successful · '+new Date().toLocaleString();}catch(e){$('cloudStatus').textContent='Cloud sync error: '+e.message;}}
 window.addEventListener('resize',drawCharts);
 $('fDate').value=new Date().toISOString().slice(0,10);initSupabase();renderAll();drawCalc();calcCagr();if(localStorage.getItem('finlearn_pin_hash') && $('securityStatus'))$('securityStatus').textContent='PIN configured on this browser.';
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
@@ -649,7 +665,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     if(!refreshedAfterWorkerUpdate){refreshedAfterWorkerUpdate=true;location.reload();}
   });
-  navigator.serviceWorker.register('./sw.js?v=cashflow360-20261209-5',{updateViaCache:'none'})
+  navigator.serviceWorker.register('./sw.js?v=cashflow360-20261209-6',{updateViaCache:'none'})
     .then(reg=>reg.update())
     .catch(()=>{});
 }
