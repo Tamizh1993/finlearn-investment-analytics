@@ -138,14 +138,125 @@ table tbody tr:hover{background:#f7f9ff}
   letter-spacing:.035em;text-transform:uppercase
 }
 
+
+/* CashFlow 360 left navigation — Facebook-style vertical workspace menu */
+.app-shell{
+  display:grid;grid-template-columns:264px minmax(0,1fr);
+  min-height:100vh;align-items:start
+}
+.sidebar{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  display:flex;flex-direction:column;gap:0;
+  padding:25px 15px 18px;background:#fff;
+  border-right:1px solid #e2e8f1;box-shadow:5px 0 22px #1e31500a;
+  z-index:10
+}
+.sidebar-brand{padding:2px 12px 25px;border-bottom:1px solid #e6eaf1}
+.sidebar-brand strong{display:block;color:#1e2d48;font-size:24px;font-weight:850;letter-spacing:-.6px}
+.sidebar-brand strong span{color:#526af0}
+.sidebar-brand small{display:block;margin-top:4px;color:#78849a;font-size:12px}
+.sidebar-caption{
+  padding:19px 12px 8px;color:#9099aa;font-size:10px;font-weight:800;
+  letter-spacing:1.2px
+}
+.sidebar-nav{
+  display:flex!important;flex-direction:column;align-items:stretch;
+  gap:4px!important;padding:3px 0 12px!important;margin:0;
+  overflow:visible!important
+}
+.sidebar-nav button{
+  display:flex;align-items:center;gap:12px;width:100%;
+  min-height:43px;padding:9px 11px!important;
+  border:0!important;border-radius:9px!important;
+  background:transparent!important;color:#536176!important;
+  font:600 14px/1.3 Inter,system-ui,Segoe UI,Arial,sans-serif!important;
+  text-align:left!important;white-space:normal!important;
+  cursor:pointer;transition:background .16s ease,color .16s ease,transform .16s ease
+}
+.sidebar-nav button:hover{
+  background:#f1f4fb!important;color:#253b66!important;transform:translateX(2px)
+}
+.sidebar-nav button.active{
+  background:#edf1ff!important;color:#405be0!important;
+  box-shadow:inset 3px 0 0 #536af0!important;font-weight:750!important
+}
+.nav-symbol{
+  flex:0 0 25px;width:25px;height:25px;display:grid;place-items:center;
+  border-radius:7px;background:#f1f4fa;color:#65748f;
+  font-size:16px;font-weight:750
+}
+.sidebar-nav button.active .nav-symbol{background:#dfe6ff;color:#435fe6}
+.sidebar-footer{
+  display:flex;align-items:center;gap:8px;margin-top:auto;
+  padding:16px 10px 2px;border-top:1px solid #e8ecf2;
+  color:#8490a4;font-size:11px
+}
+.sidebar-status-dot{width:8px;height:8px;border-radius:50%;background:#16a085;box-shadow:0 0 0 3px #e4f6f1}
+.main-column{min-width:0;min-height:100vh}
+.main-column>header{padding:17px 28px}
+.main-column>header strong{font-size:19px}
+.main-column>.wrap{max-width:none;width:100%;margin:0;padding:24px 28px}
+.main-column .tabs{display:none}
+@media(max-width:900px){
+  .app-shell{grid-template-columns:228px minmax(0,1fr)}
+  .sidebar{padding:20px 11px 15px}
+  .sidebar-brand strong{font-size:21px}
+  .main-column>header{padding:15px 18px}
+  .main-column>.wrap{padding:18px}
+}
+@media(max-width:680px){
+  .app-shell{display:block}
+  .sidebar{
+    position:relative;top:auto;height:auto;max-height:none;overflow:visible;
+    padding:14px 13px 11px;border-right:0;border-bottom:1px solid #e2e8f1
+  }
+  .sidebar-brand{padding:1px 7px 12px}
+  .sidebar-brand strong{font-size:21px}
+  .sidebar-caption{padding:12px 7px 6px}
+  .sidebar-nav{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:4px!important;padding:0!important
+  }
+  .sidebar-nav button{min-height:39px;padding:7px 8px!important;font-size:12px!important;gap:7px}
+  .nav-symbol{flex-basis:22px;width:22px;height:22px;font-size:14px}
+  .sidebar-footer{display:none}
+  .main-column>header{padding:13px 14px}
+  .main-column>header strong{font-size:16px}
+  .main-column>.wrap{padding:14px 12px}
+}
+
 </style>
 </head>
 <body>
-<header><div><strong>CashFlow <span style="color:#8da7ff">360</span></strong><br><small>Investment analytics · India · INR</small></div><div class="row" style="flex:0 1 auto"><span id="cloudBadge" class="pill">Local mode</span><button class="btn ghost" id="authBtn" onclick="openCloud()">Cloud sync setup</button></div></header>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <strong>CashFlow <span>360</span></strong>
+    <small>Personal finance workspace</small>
+  </div>
+  <div class="sidebar-caption">MAIN MENU</div>
+  <nav class="tabs sidebar-nav" id="tabs">
+<button class="active" data-tab="home"><span class="nav-symbol" aria-hidden="true">⌂</span><span>Overview</span></button>
+<button class="" data-tab="portfolio"><span class="nav-symbol" aria-hidden="true">▥</span><span>Portfolio</span></button>
+<button class="" data-tab="networth"><span class="nav-symbol" aria-hidden="true">◉</span><span>Net worth</span></button>
+<button class="" data-tab="retire"><span class="nav-symbol" aria-hidden="true">◷</span><span>Retirement & FIRE</span></button>
+<button class="" data-tab="loans"><span class="nav-symbol" aria-hidden="true">▤</span><span>Loans & cards</span></button>
+<button class="" data-tab="budget"><span class="nav-symbol" aria-hidden="true">⇄</span><span>Budget</span></button>
+<button class="" data-tab="calc"><span class="nav-symbol" aria-hidden="true">▦</span><span>Calculators</span></button>
+<button class="" data-tab="learn"><span class="nav-symbol" aria-hidden="true">▣</span><span>Learn</span></button>
+<button class="" data-tab="flows"><span class="nav-symbol" aria-hidden="true">↔</span><span>Cash flows / XIRR</span></button>
+<button class="" data-tab="bench"><span class="nav-symbol" aria-hidden="true">⌁</span><span>Benchmarks</span></button>
+<button class="" data-tab="tax"><span class="nav-symbol" aria-hidden="true">₹</span><span>Tax planner</span></button>
+<button class="" data-tab="cloud"><span class="nav-symbol" aria-hidden="true">☁</span><span>Cloud & backup</span></button>
+  </nav>
+  <div class="sidebar-footer">
+    <span class="sidebar-status-dot"></span>
+    <span>India · INR · Personal finance</span>
+  </div>
+</aside>
+<div class="main-column">
+<header><div><strong>Personal Finance Dashboard</strong><br><small>Investments · Budget · Net worth · Planning</small></div><div class="row" style="flex:0 1 auto"><span id="cloudBadge" class="pill">Local mode</span><button class="btn ghost" id="authBtn" onclick="openCloud()">Cloud sync setup</button></div></header>
 <main class="wrap">
-<nav class="tabs" id="tabs">
-<button class="active" data-tab="home">Overview</button><button data-tab="portfolio">Portfolio</button><button data-tab="networth">Net worth</button><button data-tab="retire">Retirement & FIRE</button><button data-tab="loans">Loans & cards</button><button data-tab="budget">Budget</button><button data-tab="calc">Calculators</button><button data-tab="learn">Learn</button><button data-tab="flows">Cash flows / XIRR</button><button data-tab="bench">Benchmarks</button><button data-tab="tax">Tax planner</button><button data-tab="cloud">Cloud & backup</button>
-</nav>
 <section class="view active" id="home">
 <div class="grid four">
 <div class="card"><div class="label">Invested amount</div><div class="metric" id="mCost">₹0</div></div>
@@ -243,6 +354,8 @@ table tbody tr:hover{background:#f7f9ff}
 </section>
 <footer>CashFlow 360 · Educational use only · Not investment, legal or tax advice. Market data may be delayed or unavailable. Keep backups of your records.</footer>
 </main>
+</div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id), money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2}), num=id=>Number($(id).value)||0;
