@@ -1,6 +1,6 @@
-# FinLearn V4
+# CashFlow 360
 
-A responsive, installable static web app for personal investment tracking.
+A responsive, installable static web app for personal finance and investment analytics.
 
 ## Included
 - Portfolio holdings with manual price/NAV entry
@@ -35,7 +35,7 @@ A GitHub Actions workflow is included at `.github/workflows/pages.yml`. It deplo
 
 1. Open repository **Settings → Pages**.
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. Open the **Actions** tab and check the **Deploy FinLearn V4 to GitHub Pages** workflow. If needed, choose **Run workflow** on the `main` branch.
+3. Open the **Actions** tab and check the **Deploy CashFlow 360 to GitHub Pages** workflow. If needed, choose **Run workflow** on the `main` branch.
 4. After the run succeeds, open the URL shown in the deployment job. For this repository it will normally be `https://tamizh1993.github.io/finlearn-investment-analytics/`.
 5. Open the same HTTPS URL on your phone, tablet and computer. Install it from the browser menu where supported.
 
